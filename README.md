@@ -82,3 +82,31 @@ Checkpoint 10 is intentionally open-ended, and more than one answer can be defen
 ## Submission
 
 Submit the link to this public GitHub repository as the final delivery.
+
+## Repository organization
+
+Keep one directory per checkpoint and one Markdown file per deliverable. Store reusable prompts separately from execution records so the prompt can be reused without confusing it with one particular run. Use YAML front matter to make framework and model metadata easy to scan, and maintain the checkpoint index as the playbook grows.
+
+```text
+.
+├── README.md
+├── prompts/
+│   └── checkpoint-01-pod-health-triage.md
+├── executions/
+│   └── checkpoint-01/
+│       ├── example-01-crashloop.md
+│       ├── example-02-unscheduled-pods.md
+│       └── example-03-healthy.md
+├── docs/
+│   └── checkpoints.md
+└── templates/
+    └── prompt-checkpoint.md
+```
+
+The prompt file records the parameterized prompt and its curation. Each execution file records the model, provider, effort or reasoning setting (when available), model selection rationale, input values, and actual output for that example. Use the model identifier and settings that were actually run; do not fill execution metadata with guesses. Checkpoints 07–10 can add their own infrastructure and evaluation artifacts under appropriately named directories.
+
+## Checkpoint index
+
+| Checkpoint | Deliverable | Framework | Status |
+| --- | --- | --- | --- |
+| 01 | [Pod health triage prompt](prompts/checkpoint-01-pod-health-triage.md) and example executions | R-I-S-E | Prompt drafted; executions pending |
