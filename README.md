@@ -2,6 +2,52 @@
 
 An operational AI playbook for postgraduate coursework. This repository is the deliverable itself: its contents and organization matter, and the final submission must include this public GitHub repository link.
 
+## Scenario: Aegis continuous operations
+
+Aegis is an observability company whose SaaS platform provides customers with a shared place to inspect telemetry, metrics, logs, and alerts. Four systems support the service:
+
+- **Relay** — the event bus and ingestion edge. Customer telemetry enters here and is distributed across the platform.
+- **Forge** — the data pipeline and warehouse, where telemetry becomes time series and queryable tables.
+- **Cerebro** — the indexing and search system used to find relevant records in large volumes of logs.
+- **Sentinel** — the core observability and alerting product used by customers and the on-call team.
+
+The high-level telemetry path is:
+
+```text
+Customers (telemetry)
+        │
+        ▼
+Relay (ingestion + events) ───────────────┐
+        │                                  │
+        ▼                                  │
+Forge (pipeline + data warehouse) ────────┤
+        │                                  │
+        ▼                                  ▼
+Cerebro (indexing and search) ──────────► Sentinel (observability + alerting)
+                                           │
+                                           ▼
+                                      On-call team
+```
+
+### Aegis team
+
+| Person | Role | Primary perspective |
+| --- | --- | --- |
+| Tony Stark | CTO | Technical direction |
+| Pepper Potts | CEO | Cost and growth |
+| Carol Danvers | Head of Product | Roadmap priorities |
+| Steve Rogers | Staff engineer | Veteran platform knowledge; much of the legacy system reflects his earlier design decisions |
+| Natasha Romanoff | Security and compliance lead | Internal security and compliance standards |
+| Bruce Banner | Data engineering lead | Forge and the models running on it |
+| Sam Wilson | SRE lead | Reliability and on-call operations |
+| Nick Fury | Platform operations director | End-to-end predictability |
+
+### Playbook mission
+
+Nick Fury wants to move engineering AI use away from ad hoc prompts kept in individual chat histories. The goal is a versioned, tested prompt library treated as code, which any Aegis engineer can reuse and trust. The library grows across ten checkpoints, from direct prompt work to infrastructure, evaluation, and pipeline design. The five prompt engineering frameworks covered in the course are assumed knowledge and should be used as working tools rather than retaught.
+
+The course-wide method and scope rules above apply to every Aegis checkpoint: prompts must be parameterized, meta-prompting is the recommended creation method, and scenario data is supplied directly to the model in the prompt. Coding agents and external tools are outside this challenge's scope.
+
 ## Course delivery rules
 
 ### Method and scope
