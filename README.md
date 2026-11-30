@@ -94,7 +94,8 @@ Keep one directory per checkpoint and one Markdown file per deliverable. Store r
 │   ├── checkpoint-01-pod-health-triage.md
 │   ├── checkpoint-02-triage-note.md
 │   ├── checkpoint-03-cerebro-root-cause.md
-│   └── checkpoint-04-relay-backpressure-decision.md
+│   ├── checkpoint-04-relay-backpressure-decision.md
+│   └── checkpoint-05-forge-migration-chain.md
 ├── executions/
 │   └── checkpoint-01/
 │       ├── example-01-crashloop.md
@@ -122,3 +123,4 @@ The prompt file records the parameterized prompt and its curation. Each executio
 | 02 | [Standardized triage note prompt](prompts/checkpoint-02-triage-note.md) and [three example executions](executions/checkpoint-02/) | C-A-R-E | Prompt and executions recorded |
 | 03 | [Cerebro root-cause prompt](prompts/checkpoint-03-cerebro-root-cause.md) and [Claude execution](executions/checkpoint-03/claude-sonnet-5-5-medium.md) | R-I-S-E | Executed with Claude Sonnet 5.5, Medium effort |
 | 04 | [Relay backpressure decision prompt](prompts/checkpoint-04-relay-backpressure-decision.md) and [Claude execution](executions/checkpoint-04/claude-sonnet-5-5-medium.md) | T-A-G | Executed with Claude Sonnet 5.5, Medium effort |
+| 05 | [Forge migration prompt chain](prompts/checkpoint-05-forge-migration-chain.md) and [three-link execution](executions/checkpoint-05/chain-execution.md) | B-A-B | Executed with ChatGPT, Medium effort |
