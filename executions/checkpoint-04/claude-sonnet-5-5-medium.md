@@ -1,5 +1,7 @@
 ---
 checkpoint: 04
+prompt: devops/decidir-estrategia-backpressure-relay
+prompt_version: 1.0.0
 provider: Anthropic
 model: Claude Sonnet 5.5
 effort: Medium

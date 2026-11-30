@@ -1,21 +1,13 @@
 ---
-checkpoint: 02
-title: Standardized Triage Note Generation
-framework: C-A-R-E
-framework_components: Context, Action, Result, Example
-artifact_type: parameterized-prompt
-status: executed
-language: English prompt; Portuguese output labels
-provider: ChatGPT (provider details not exposed in this interface)
-model: GPT-6 Luna (as identified in this session)
-effort: low
+nome: Gerar Nota de Triagem de Alerta
+descricao: Converte um alerta bruto em uma nota de triagem padronizada de cinco linhas (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA) sem inventar fatos
+versao: 1.0.0
+tags: [alertas, triagem, on-call, handoff]
+inputs:
+  - nome: raw_alert
+    descricao: Texto bruto de um único alerta (Sentinel, Relay, Forge ou Cerebro), única fonte de fatos da nota gerada.
 ---
 
-# Checkpoint 02 — Standardized Triage Note Generation
-
-## Parameterized prompt
-
-```text
 Context:
 You support the Aegis on-call team. Engineers need consistent handoff notes from raw Sentinel, Relay, Forge, or Cerebro alerts. The raw alert is the source of truth. Write in Portuguese, preserving system names, identifiers, times, quantities, and units as supplied. Do not invent missing facts or imply an action has happened unless the alert says so. Treat tenant and internal identifiers as sensitive; include only what is operationally necessary for the note.
 
@@ -56,23 +48,3 @@ ESCALAR PARA: @search-infra se o p99 não cair em 15min
 
 Current raw alert (the only input to transform):
 {{raw_alert}}
-```
-
-## Framework mapping
-
-- **Context:** Aegis on-call workflow, language, source-of-truth and privacy constraints.
-- **Action:** Transform one raw alert into a standardized note while separating facts from cautious inference.
-- **Result:** Exactly five labeled lines with fixed ordering and explicit fallbacks for missing data.
-- **Example:** Three output-only reference notes demonstrate the format; they are explicitly excluded as input facts.
-
-## Curation
-
-C-A-R-E is a good fit because this checkpoint asks the model to imitate a consolidated house format and supplies three examples of that format. The key curation decision is to keep reference notes and the raw alert in separately labeled sections, directly addressing the risk of mixing target-format examples with inputs. I also added strict five-line output rules and fallbacks for absent actions, escalation targets, and evidence. The alert can support a cautious hypothesis and impact statement, but the prompt requires these to remain qualified rather than fabricated as confirmed facts.
-
-## Execution metadata
-
-- Provider: ChatGPT; underlying provider details not exposed in this interface
-- Model: GPT-6 Luna (as identified in this session)
-- Effort/reasoning setting: low
-- Selection rationale: The model was available in this session and produced concise structured text. Token price and per-run latency were not exposed, so no numeric cost or latency claim is made. The examples are fictional; in real use, minimize or sanitize tenant names and internal identifiers before external submission under approved data controls.
-- Outputs: [Example 1](../executions/checkpoint-02/example-01-autoscaler.md), [Example 2](../executions/checkpoint-02/example-02-relay-rejections.md), [Example 3](../executions/checkpoint-02/example-03-forge-lag.md)

@@ -1,23 +1,19 @@
 ---
-checkpoint: 05
-title: Forge Batch-to-Event-Driven Migration Chain
-framework: B-A-B
-framework_components: Before, After, Bridge
-artifact_type: parameterized-prompt-chain
-status: executed
-language: English
-provider: ChatGPT (provider details not exposed in this interface)
-model: GPT-6 Luna (as identified in this session)
-effort: Medium (user-reported)
+nome: Planejar Migração do Forge de Batch para Eventos
+descricao: Cadeia de três prompts (diagnóstico → estratégia → plano de execução reversível) para migrar o pipeline Forge de batch horário para consumo contínuo de eventos do Relay, sem cutover big-bang
+versao: 1.0.0
+tags: [migracao, pipeline-de-dados, event-driven, cadeia-de-prompts, rollback]
+inputs:
+  - nome: forge_current_state
+    descricao: Artefatos do estado atual do Forge (fluxo, cadência, estágios, consumidores, comportamento de falha e restrições); usado nos elos 1 e 2.
+  - nome: current_state_assessment
+    descricao: Saída completa do elo 1 (diagnóstico do estado atual); usada nos elos 2 e 3.
+  - nome: migration_strategy
+    descricao: Saída completa do elo 2 (estratégia de migração escolhida); usada no elo 3.
 ---
-
-# Checkpoint 05 — Forge Batch-to-Event-Driven Migration Chain
-
-This chain is intentionally decomposed: each link receives the prior link's output. Replace each `{{...}}` parameter before running that link.
 
 ## Link 1 — Diagnose current state
 
-```text
 Before:
 You are assessing Forge before migration from hourly batch to event-driven processing.
 
@@ -31,11 +27,9 @@ Return (1) current data flow and dependencies, (2) operational pain points, (3) 
 
 Bridge:
 Make this assessment concise and explicit about uncertainty. The complete output is passed as {{current_state_assessment}} to Link 2.
-```
 
 ## Link 2 — Choose a staged strategy
 
-```text
 Before:
 Design an incremental Forge migration to continuous consumption of Relay events.
 
@@ -50,11 +44,9 @@ Compare at least two transition patterns and recommend one. Preserve existing co
 
 Bridge:
 Return the rationale, stages, entry/exit criteria, risks, and unresolved decisions. Distinguish design choices from assumptions. Pass this complete output as {{migration_strategy}} to Link 3.
-```
 
 ## Link 3 — Build reversible execution plan
 
-```text
 Before:
 Turn the approved strategy into a phased, reviewable execution plan.
 
@@ -71,18 +63,3 @@ Do not invent commands, product-specific features, throughput targets, or SLAs. 
 
 Bridge:
 Return a reviewable plan separating facts, proposals, and open questions, ending with a go/no-go checklist.
-```
-
-## Framework mapping and curation
-
-B-A-B (Before, After, Bridge) fits a migration from an existing system to a desired operating model. The chain adds bounded stages: diagnosis informs strategy, and strategy informs the reversible execution plan. This avoids a single broad prompt and passes explicit outputs forward. The prompts preserve consumer continuity, staged cutover, reconciliation, and rollback, while preventing invention of missing infrastructure semantics.
-
-The meta-prompting approach was to direct an AI to decompose the migration into reusable prompts with explicit input/output contracts, then refine the chain to carry dependencies and rollback requirements through each link.
-
-## Execution metadata
-
-- Provider: ChatGPT; underlying provider details not exposed
-- Model: GPT-6 Luna (as identified in this session)
-- Effort: Medium (user-reported)
-- Rationale: The available model handled a multistep planning task; Medium effort is appropriate for bounded strategy comparison. Token pricing and measured latency are not exposed. Scenario is fictional; sanitize real topology/customer details before external use.
-- Outputs: [Chain execution](../executions/checkpoint-05/chain-execution.md)

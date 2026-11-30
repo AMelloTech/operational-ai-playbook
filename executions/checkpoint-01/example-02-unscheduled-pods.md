@@ -1,5 +1,7 @@
 ---
 checkpoint: 01
+prompt: devops/triar-saude-pods-kubernetes
+prompt_version: 1.0.0
 example: 02
 scenario: ImagePullBackOff and Pending
 provider: ChatGPT (provider details not exposed in this interface)

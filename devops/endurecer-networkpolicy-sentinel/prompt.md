@@ -1,21 +1,21 @@
 ---
-checkpoint: 06
-title: Sentinel NetworkPolicy Hardening and Iterative Verification
-framework: R-I-S-E
-framework_components: Role, Input, Steps, Expectation
-artifact_type: parameterized-prompt-with-iteration-protocol
-status: executed
-language: English
-provider: ChatGPT (provider details not exposed in this interface)
-model: GPT-6 Luna
-effort: Medium (user-reported)
+nome: Endurecer NetworkPolicy do Sentinel
+descricao: Gera NetworkPolicy Kubernetes de menor privilégio para o Sentinel, com default deny no namespace e verificação iterativa v1 → v2 (v3 se necessário), sem inventar portas, labels ou comportamento de CNI
+versao: 1.0.0
+tags: [kubernetes, networkpolicy, seguranca, hardening, menor-privilegio]
+inputs:
+  - nome: permissive_manifest
+    descricao: Manifesto NetworkPolicy permissivo a ser corrigido.
+  - nome: security_requirements
+    descricao: Requisitos de política e regras de nível de namespace exigidos pela segurança.
+  - nome: service_identity_map
+    descricao: Mapa de identidade dos serviços (namespaces, labels e portas conhecidas).
+  - nome: additional_confirmed_flows
+    descricao: Portas de pods do Sentinel ou outros fluxos necessários já confirmados.
+  - nome: platform_constraints
+    descricao: Versão do Kubernetes e restrições do CNI, se conhecidas.
 ---
 
-# Checkpoint 06 — Sentinel NetworkPolicy Hardening
-
-## Parameterized prompt
-
-```text
 Role:
 You are a Kubernetes network security reviewer for Aegis. Produce a least-privilege NetworkPolicy change and subject it to iterative security review. Do not assume labels, ports, CNI behavior, or application flows beyond the supplied inputs. Do not claim to apply or validate the manifest in a cluster.
 
@@ -56,24 +56,3 @@ Repeat the checklist briefly. If there is a fixable defect, provide v3 and verif
 
 ## Final application notes
 State deployment order (default-deny before allow policies can interrupt traffic), required CNI enforcement check, and safe preproduction validation steps. Do not claim these were performed.
-```
-
-## Framework mapping
-
-- **Role:** Kubernetes network security reviewer.
-- **Input:** The original manifest, security requirements, service map, any confirmed ports/flows, and platform constraints.
-- **Steps:** Produce v1, perform a defined security review, correct findings in v2, and produce v3 only if another verifiable defect remains.
-- **Expectation:** Versioned manifests, review findings, correction mapping, open questions, and application/validation notes.
-
-## Curation
-
-R-I-S-E fits because this is a security review with structured inputs and an explicit procedure. The verification/refinement cycle is built into Steps, ensuring the first output is not treated as final. The prompt distinguishes namespace-wide default deny from the narrower Sentinel allow policy, prevents wildcard rules, and treats unspecified ports and CNI enforcement as open questions rather than invented facts.
-
-The meta-prompting approach was to direct an AI to create a reusable security-hardening and self-review prompt, then refine it around selector semantics, default-deny scope, flow comments, unknown ports, and versioned corrections.
-
-## Execution metadata
-
-- Execution model: GPT-6 Luna
-- Effort: Medium (user-reported)
-- Provider details: not exposed in this interface
-- Output and iterations: [v1, verification, and final v2](../executions/checkpoint-06/gpt-6-luna-medium-iterations.md)

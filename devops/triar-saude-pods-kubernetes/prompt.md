@@ -1,21 +1,21 @@
 ---
-checkpoint: 01
-title: Pod Health Triage
-framework: R-I-S-E
-framework_components: Role, Input, Steps, Expectation
-artifact_type: parameterized-prompt
-status: executed
-language: English
-provider: ChatGPT (provider details not exposed in this interface)
-model: GPT-6 Luna (as identified in this session)
-effort: low
+nome: Triar Saúde de Pods Kubernetes
+descricao: Analisa snapshot, eventos e logs de pods de um namespace Kubernetes e gera uma triagem com achados, causa provável, confiança, próximas ações e lacunas de evidência
+versao: 1.0.0
+tags: [kubernetes, triagem, on-call, sre, diagnostico]
+inputs:
+  - nome: namespace
+    descricao: Namespace Kubernetes analisado (por exemplo, sentinel-prod).
+  - nome: collection_time
+    descricao: Horário e fuso da coleta dos artefatos, se conhecidos; pode ser "não informado".
+  - nome: pods_snapshot
+    descricao: Saída de `kubectl get pods` do namespace no momento da coleta.
+  - nome: pod_descriptions_and_events
+    descricao: Saída de `kubectl describe pod`, incluindo eventos, dos pods relevantes.
+  - nome: application_logs
+    descricao: Logs de aplicação dos pods relevantes, incluindo logs do container anterior quando disponíveis.
 ---
 
-# Checkpoint 01 — Pod Health Triage
-
-## Parameterized prompt
-
-```text
 Role:
 You are an experienced Kubernetes SRE supporting the Aegis Sentinel on-call team. Produce a concise, evidence-based triage that helps the on-call engineer decide what to investigate next. Do not claim to access the cluster or run commands.
 
@@ -76,25 +76,3 @@ kubectl describe pod output and events:
 Application logs:
 {{application_logs}}
 --- END SNAPSHOT ---
-```
-
-## Framework mapping
-
-- **Role:** Kubernetes SRE supporting the Aegis Sentinel on-call team.
-- **Input:** Explicit parameters for namespace, collection time, pod list, descriptions/events, and logs.
-- **Steps:** Detect possible issues, correlate evidence, state cause and confidence, recommend next actions, and handle uncertainty.
-- **Expectation:** A concise report with summary, findings, and evidence gaps, including a clear healthy-snapshot outcome.
-
-## Curation
-
-R-I-S-E was selected because this task is a multi-artifact operational diagnosis that benefits from explicit inputs and an ordered analysis method. The prompt asks the model to correlate pod status, events, and logs rather than merely repeat a status. It also handles the healthy example and distinguishes evidence from inference. The three supplied scenarios should be run as separate executions and recorded under `executions/checkpoint-01/`.
-
-## Execution metadata
-
-Execution metadata for the three supplied examples. The interface identified the session model as GPT-6 Luna and the user specified low effort. API provider details, token pricing, and per-run latency were not exposed; do not treat them as measured values.
-
-- Provider: ChatGPT; underlying provider details not exposed in this interface
-- Model: GPT-6 Luna (as identified in this session)
-- Effort/reasoning setting: low
-- Selection rationale: Used the model available in this session to complete the requested runs. It handled the supplied Kubernetes evidence and returned readable, evidence-based triage. Token price and per-run latency were not exposed, so no numeric cost or latency claim is made. The scenario is fictional; in real operations, sensitive hostnames, tenant identifiers, and customer data should be sanitized or processed under approved data controls before external submission.
-- Outputs: [Example 1 — CrashLoopBackOff](../executions/checkpoint-01/example-01-crashloop.md), [Example 2 — ImagePullBackOff and Pending](../executions/checkpoint-01/example-02-unscheduled-pods.md), [Example 3 — healthy](../executions/checkpoint-01/example-03-healthy.md)

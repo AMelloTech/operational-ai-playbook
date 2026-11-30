@@ -1,5 +1,7 @@
 ---
 checkpoint: 06
+prompt: devops/endurecer-networkpolicy-sentinel
+prompt_version: 1.0.0
 provider: ChatGPT (provider details not exposed)
 model: GPT-6 Luna
 effort: Medium (user-reported)

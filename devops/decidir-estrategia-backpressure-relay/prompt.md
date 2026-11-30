@@ -1,21 +1,19 @@
 ---
-checkpoint: 04
-title: Relay Backpressure Strategy Decision
-framework: T-A-G
-framework_components: Task, Action, Goal
-artifact_type: parameterized-prompt
-status: ready-for-manual-execution
-language: English
-provider: Anthropic (planned)
-model: Claude Sonnet 5.5 (planned; record exact app model after run)
-effort: Medium (planned)
+nome: Decidir Estratégia de Backpressure do Relay
+descricao: Compara estratégias de backpressure para o barramento de eventos Relay com análise quantitativa de capacidade e recomenda uma abordagem sem perda de telemetria, com premissas e questões em aberto explícitas
+versao: 1.0.0
+tags: [backpressure, barramento-de-eventos, capacidade, decisao-arquitetural, sla]
+inputs:
+  - nome: relay_state_and_load
+    descricao: Estado atual do Relay e carga medida (capacidade sustentada, picos observados e duração).
+  - nome: consumers_and_slas
+    descricao: Consumidores do barramento e seus requisitos de serviço (por exemplo, SLA de alerta do Sentinel, tolerância de atraso do Forge).
+  - nome: constraints
+    descricao: Restrições de orçamento, confiabilidade e operação (incluindo o requisito de não perder telemetria).
+  - nome: candidate_strategies
+    descricao: Estratégias de backpressure já consideradas pelo time.
 ---
 
-# Checkpoint 04 — Relay Backpressure Strategy Decision
-
-## Parameterized prompt
-
-```text
 Task:
 Develop and compare defensible backpressure strategies for the event bus described in the supplied scenario. Recommend a strategy or combination that protects customer telemetry and honors the service constraints. Do not assume that any option is automatically safe or sufficient.
 
@@ -68,28 +66,3 @@ List only material unknowns that could change the recommendation, such as messag
 
 ## Data handling
 State what should be sanitized before sending equivalent real operational details to an external model.
-```
-
-## Framework mapping
-
-- **Task:** Compare backpressure strategies and recommend a decision.
-- **Action:** Analyze the variable scenario inputs, compare the supplied options against explicit constraints, quantify capacity implications, and propose validation/guardrails.
-- **Goal:** Protect telemetry, keep Sentinel within its stricter latency SLA, use Forge's delay tolerance, and make cost and reliability trade-offs clear to decision-makers.
-
-## Curation
-
-T-A-G fits because the task is a decision shaped by stakeholder goals and hard service constraints. The Task defines the decision, Action forces a consistent comparison across alternatives, and Goal makes the priorities explicit: no telemetry loss, timely Sentinel alerts, acceptable Forge delay, and cost awareness. The prompt requires alternatives and failure modes rather than a single unsupported answer. It also prevents false precision by requiring assumptions for backlog calculations and marking unknown capacity inputs.
-
-The meta-prompting approach was to direct an AI to turn the case brief into a reusable decision prompt, then refine it to compare options consistently, quantify the overload gap, distinguish facts from assumptions, and require rollout validation and rollback criteria.
-
-## Planned Claude execution
-
-- Provider: Anthropic
-- Suggested model: Claude Sonnet 5.5
-- Suggested effort: Medium
-- Rationale: A multi-criteria infrastructure decision benefits from careful comparison; Medium effort should provide enough analysis while keeping cost and latency moderate. Record the exact model/settings shown in Claude. For API pricing, Anthropic lists Sonnet 5.5 at $2 per million input tokens and $10 per million output tokens; Claude app subscription billing may differ. Exact latency is not known before the run.
-- Execution output: pending manual Claude run
-
-## Data handling
-
-The scenario values are fictional. For real operational data, minimize or pseudonymize customer names, tenant identifiers, internal system/cluster names, and any sensitive topology or capacity details before sending to an external model. Preserve throughput units, SLA limits, and the relationships needed to compare strategies.

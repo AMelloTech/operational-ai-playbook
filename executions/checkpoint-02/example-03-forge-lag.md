@@ -1,5 +1,7 @@
 ---
 checkpoint: 02
+prompt: devops/gerar-nota-triagem-alerta
+prompt_version: 1.0.0
 example: 03
 provider: ChatGPT (provider details not exposed in this interface)
 model: GPT-6 Luna (as identified in this session)

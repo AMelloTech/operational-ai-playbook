@@ -1,5 +1,7 @@
 ---
 checkpoint: 01
+prompt: devops/triar-saude-pods-kubernetes
+prompt_version: 1.0.0
 example: 03
 scenario: Healthy pods with one old restart
 provider: ChatGPT (provider details not exposed in this interface)

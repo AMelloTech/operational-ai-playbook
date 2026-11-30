@@ -1,5 +1,7 @@
 ---
 checkpoint: 03
+prompt: devops/analisar-causa-raiz-degradacao-cerebro
+prompt_version: 1.0.0
 provider: Anthropic
 model: Claude Sonnet 5.5
 effort: Medium

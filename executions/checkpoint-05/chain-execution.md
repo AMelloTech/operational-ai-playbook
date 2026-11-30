@@ -1,5 +1,7 @@
 ---
 checkpoint: 05
+prompt: devops/planejar-migracao-forge-batch-para-eventos
+prompt_version: 1.0.0
 provider: ChatGPT (provider details not exposed)
 model: GPT-6 Luna (as identified in this session)
 effort: Medium (user-reported)

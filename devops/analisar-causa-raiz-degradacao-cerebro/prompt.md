@@ -1,21 +1,19 @@
 ---
-checkpoint: 03
-title: Cerebro Degradation Root Cause Analysis
-framework: R-I-S-E
-framework_components: Role, Input, Steps, Expectation
-artifact_type: parameterized-prompt
-status: ready-for-manual-execution
-language: English
-provider: Anthropic
-model: Claude Sonnet 5.5 (recommended; select the available equivalent in Claude)
-effort: Medium (recommended)
+nome: Analisar Causa Raiz de Degradação no Cerebro
+descricao: Correlaciona configuração, métricas e logs de um cluster Elasticsearch para produzir análise de causa raiz com linha do tempo, cadeia causal, impacto, ações seguras, incertezas e necessidades de sanitização
+versao: 1.0.0
+tags: [elasticsearch, causa-raiz, incidentes, sre, observabilidade]
+inputs:
+  - nome: cluster_configuration
+    descricao: Configuração do cluster Elasticsearch (por exemplo, heap da JVM, nós, shards, agendamento de reindex).
+  - nome: metrics_snapshot
+    descricao: Métricas em série temporal da janela do incidente, com definição das colunas e unidades.
+  - nome: elasticsearch_logs
+    descricao: Logs nativos dos nós Elasticsearch na mesma janela do incidente.
+  - nome: reported_symptoms
+    descricao: Sintomas do incidente relatados pelo time de on-call.
 ---
 
-# Checkpoint 03 — Cerebro Degradation Root Cause Analysis
-
-## Parameterized prompt
-
-```text
 Role:
 You are a senior SRE investigating a production degradation in Aegis's Cerebro search and indexing service. Write for the on-call engineer and incident lead. Base conclusions only on the supplied artifacts. You do not have cluster access and must not claim to run commands or inspect external systems.
 
@@ -71,32 +69,3 @@ State the confidence rationale and list the most useful missing evidence.
 List fields that should be sanitized or minimized before sending equivalent production artifacts to an external model.
 
 Do not output private chain-of-thought. Output only the structured analysis.
-```
-
-## Framework mapping
-
-- **Role:** Senior SRE supporting incident response for Cerebro.
-- **Input:** Explicit parameters for config, metrics, logs, and the reported symptoms, with provenance preserved.
-- **Steps:** Align timeline, distinguish facts from inferences, trace causal mechanisms, test alternatives, assess impact, and recommend actions with validation.
-- **Expectation:** A structured root-cause analysis with timeline, causal chain, confidence, actions, evidence gaps, and data-handling notes.
-
-## Curation
-
-R-I-S-E fits this multi-source diagnostic task: the model receives three heterogeneous artifacts and needs an explicit method for correlating them. The prompt distinguishes configuration, metrics, and native logs; asks for root cause versus contributing factors and symptoms; and explicitly guards against treating correlation as proof. It also requests a useful incident report without exposing private chain-of-thought. The prompt is parameterized so the same structure can be reused with future Cerebro incident packages.
-
-The meta-prompting approach was to direct the model to design a reusable SRE root-cause prompt from the task requirements, then refine it to require provenance-aware evidence, an aligned timeline, causal confidence, uncertainty, and production data handling.
-
-## Claude run settings
-
-- Provider: Anthropic
-- Recommended model: Claude Sonnet 5.5, a current Sonnet-tier model suitable for this multi-artifact analysis and available in Claude. If the app exposes a different current Sonnet model, use it and record its exact displayed name.
-- Effort: Medium, a reasonable balance for a detailed but bounded diagnosis. Record the actual setting used.
-- Why this choice: Sonnet 5.5 is Anthropic's current Sonnet option and is priced at $2 per million input tokens and $10 per million output tokens on the API; Claude app subscription usage may not be billed per token to the user. It offers a reasonable quality/cost balance for cross-artifact analysis. Exact latency depends on the app/model load and should be recorded only if observed. Do not send real production identifiers to an external model without approved controls; sanitize as described in Data handling.
-
-## Data handling
-
-The supplied scenario is fictional. For an equivalent real incident, review and minimize customer/tenant names, internal hostnames and node identifiers, index or shard names if sensitive, exact infrastructure sizing, and any secrets or tokens. Preserve timestamps, metric names, units, causal relationships, and enough anonymized identifiers to correlate evidence.
-
-## Prepared manual execution
-
-To run this specific case in Claude, replace the four parameters in the template above with the supplied configuration, metrics and column definitions, Elasticsearch logs, and reported symptoms. Keep the three evidence sources separately labeled. Select Claude Sonnet 5.5 (or record the exact current Sonnet model shown in your Claude app) and Medium effort. The actual Claude output and exact settings used should be recorded after the manual run. No execution is claimed in this file.
