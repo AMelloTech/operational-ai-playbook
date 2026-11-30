@@ -125,4 +125,4 @@ The prompt file records the parameterized prompt and its curation. Each executio
 | 03 | [Cerebro root-cause prompt](prompts/checkpoint-03-cerebro-root-cause.md) and [Claude execution](executions/checkpoint-03/claude-sonnet-5-5-medium.md) | R-I-S-E | Executed with Claude Sonnet 5.5, Medium effort |
 | 04 | [Relay backpressure decision prompt](prompts/checkpoint-04-relay-backpressure-decision.md) and [Claude execution](executions/checkpoint-04/claude-sonnet-5-5-medium.md) | T-A-G | Executed with Claude Sonnet 5.5, Medium effort |
 | 05 | [Forge migration prompt chain](prompts/checkpoint-05-forge-migration-chain.md) and [three-link execution](executions/checkpoint-05/chain-execution.md) | B-A-B | Executed with ChatGPT, Medium effort |
-| 06 | [Sentinel NetworkPolicy hardening prompt](prompts/checkpoint-06-sentinel-networkpolicy-hardening.md) | R-I-S-E | Prepared; execution pending model switch |
+| 06 | [Sentinel NetworkPolicy hardening prompt](prompts/checkpoint-06-sentinel-networkpolicy-hardening.md) and [v1-to-v2 execution](executions/checkpoint-06/gpt-6-luna-medium-iterations.md) | R-I-S-E | Executed with GPT-6 Luna, Medium effort |

@@ -4,11 +4,11 @@ title: Sentinel NetworkPolicy Hardening and Iterative Verification
 framework: R-I-S-E
 framework_components: Role, Input, Steps, Expectation
 artifact_type: parameterized-prompt-with-iteration-protocol
-status: prepared-execution-pending-model-switch
+status: executed
 language: English
-provider: pending
-model: pending
-effort: pending
+provider: ChatGPT (provider details not exposed in this interface)
+model: GPT-6 Luna
+effort: Medium (user-reported)
 ---
 
 # Checkpoint 06 — Sentinel NetworkPolicy Hardening
@@ -73,8 +73,7 @@ The meta-prompting approach was to direct an AI to create a reusable security-ha
 
 ## Execution metadata
 
-- Alternate callable model availability: No separate Claude or other provider inference endpoint is exposed in this session's tools. This prompt can be executed here after the user changes the active model; no run is being performed now.
-- Current model: GPT-6 Luna (as identified in this session)
-- Current effort: Medium (user-reported)
-- Planned execution: pending user model switch
-- Outputs/iterations: pending execution
+- Execution model: GPT-6 Luna
+- Effort: Medium (user-reported)
+- Provider details: not exposed in this interface
+- Output and iterations: [v1, verification, and final v2](../executions/checkpoint-06/gpt-6-luna-medium-iterations.md)
