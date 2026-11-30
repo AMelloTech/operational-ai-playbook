@@ -92,7 +92,8 @@ Keep one directory per checkpoint and one Markdown file per deliverable. Store r
 ├── README.md
 ├── prompts/
 │   ├── checkpoint-01-pod-health-triage.md
-│   └── checkpoint-02-triage-note.md
+│   ├── checkpoint-02-triage-note.md
+│   └── checkpoint-03-cerebro-root-cause.md
 ├── executions/
 │   └── checkpoint-01/
 │       ├── example-01-crashloop.md
@@ -102,6 +103,8 @@ Keep one directory per checkpoint and one Markdown file per deliverable. Store r
 │       ├── example-01-autoscaler.md
 │       ├── example-02-relay-rejections.md
 │       └── example-03-forge-lag.md
+│   └── checkpoint-03/
+│       └── checkpoint-03-claude-run.md
 ├── docs/
 │   └── checkpoints.md
 └── templates/
@@ -116,3 +119,4 @@ The prompt file records the parameterized prompt and its curation. Each executio
 | --- | --- | --- | --- |
 | 01 | [Pod health triage prompt](prompts/checkpoint-01-pod-health-triage.md) and [three example executions](executions/checkpoint-01/) | R-I-S-E | Prompt and executions recorded |
 | 02 | [Standardized triage note prompt](prompts/checkpoint-02-triage-note.md) and [three example executions](executions/checkpoint-02/) | C-A-R-E | Prompt and executions recorded |
+| 03 | [Cerebro root-cause prompt](prompts/checkpoint-03-cerebro-root-cause.md) and [Claude-ready prompt with the supplied artifacts](executions/checkpoint-03/checkpoint-03-claude-run.md) | R-I-S-E | Prepared for manual Claude execution |
