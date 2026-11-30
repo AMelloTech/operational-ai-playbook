@@ -99,4 +99,4 @@ The supplied scenario is fictional. For an equivalent real incident, review and 
 
 ## Prepared manual execution
 
-The parameterized template above is reusable. To run this specific case in Claude, use the fully assembled copy-paste prompt in [checkpoint-03-claude-run.md](../executions/checkpoint-03/checkpoint-03-claude-run.md). Select Claude Sonnet 5.5 (or record the exact current Sonnet model shown in your Claude app) and Medium effort. The actual Claude output and exact settings used should be recorded after the manual run. No execution is claimed in this file.
+To run this specific case in Claude, replace the four parameters in the template above with the supplied configuration, metrics and column definitions, Elasticsearch logs, and reported symptoms. Keep the three evidence sources separately labeled. Select Claude Sonnet 5.5 (or record the exact current Sonnet model shown in your Claude app) and Medium effort. The actual Claude output and exact settings used should be recorded after the manual run. No execution is claimed in this file.
