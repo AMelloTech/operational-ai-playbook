@@ -121,4 +121,4 @@ The prompt file records the parameterized prompt and its curation. Each executio
 | 01 | [Pod health triage prompt](prompts/checkpoint-01-pod-health-triage.md) and [three example executions](executions/checkpoint-01/) | R-I-S-E | Prompt and executions recorded |
 | 02 | [Standardized triage note prompt](prompts/checkpoint-02-triage-note.md) and [three example executions](executions/checkpoint-02/) | C-A-R-E | Prompt and executions recorded |
 | 03 | [Cerebro root-cause prompt](prompts/checkpoint-03-cerebro-root-cause.md) and [Claude execution](executions/checkpoint-03/claude-sonnet-5-5-medium.md) | R-I-S-E | Executed with Claude Sonnet 5.5, Medium effort |
-| 04 | [Relay backpressure decision prompt](prompts/checkpoint-04-relay-backpressure-decision.md) | T-A-G | Prepared for manual Claude execution |
+| 04 | [Relay backpressure decision prompt](prompts/checkpoint-04-relay-backpressure-decision.md) and [Claude execution](executions/checkpoint-04/claude-sonnet-5-5-medium.md) | T-A-G | Executed with Claude Sonnet 5.5, Medium effort |
