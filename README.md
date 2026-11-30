@@ -109,4 +109,4 @@ The prompt file records the parameterized prompt and its curation. Each executio
 
 | Checkpoint | Deliverable | Framework | Status |
 | --- | --- | --- | --- |
-| 01 | [Pod health triage prompt](prompts/checkpoint-01-pod-health-triage.md) and example executions | R-I-S-E | Prompt drafted; executions pending |
+| 01 | [Pod health triage prompt](prompts/checkpoint-01-pod-health-triage.md) and [three example executions](executions/checkpoint-01/) | R-I-S-E | Prompt and executions recorded |

@@ -4,11 +4,11 @@ title: Pod Health Triage
 framework: R-I-S-E
 framework_components: Role, Input, Steps, Expectation
 artifact_type: parameterized-prompt
-status: drafted
+status: executed
 language: English
-provider: pending-execution
-model: pending-execution
-effort: pending-execution
+provider: ChatGPT (provider details not exposed in this interface)
+model: GPT-6 Luna (as identified in this session)
+effort: low
 ---
 
 # Checkpoint 01 — Pod Health Triage
@@ -91,10 +91,10 @@ R-I-S-E was selected because this task is a multi-artifact operational diagnosis
 
 ## Execution metadata
 
-Complete this section after running the prompt. Record the actual provider, model identifier, effort/reasoning setting if exposed, why the model was chosen (cost per token, latency, quality, and privacy), and link or summarize the actual output. Do not claim a run until it has been performed.
+Execution metadata for the three supplied examples. The interface identified the session model as GPT-6 Luna and the user specified low effort. API provider details, token pricing, and per-run latency were not exposed; do not treat them as measured values.
 
-- Provider: pending execution
-- Model: pending execution
-- Effort/reasoning setting: pending execution (record `not exposed` if unavailable)
-- Selection rationale: pending execution
-- Outputs: pending execution; see the three execution records to be added
+- Provider: ChatGPT; underlying provider details not exposed in this interface
+- Model: GPT-6 Luna (as identified in this session)
+- Effort/reasoning setting: low
+- Selection rationale: Used the model available in this session to complete the requested runs. It handled the supplied Kubernetes evidence and returned readable, evidence-based triage. Token price and per-run latency were not exposed, so no numeric cost or latency claim is made. The scenario is fictional; in real operations, sensitive hostnames, tenant identifiers, and customer data should be sanitized or processed under approved data controls before external submission.
+- Outputs: [Example 1 — CrashLoopBackOff](../executions/checkpoint-01/example-01-crashloop.md), [Example 2 — ImagePullBackOff and Pending](../executions/checkpoint-01/example-02-unscheduled-pods.md), [Example 3 — healthy](../executions/checkpoint-01/example-03-healthy.md)
