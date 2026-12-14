@@ -118,6 +118,15 @@ The prompt file records the parameterized prompt and its curation. Each executio
 
 ## Checkpoint index
 
+### Checkpoint 07 — migração piloto para biblioteca de prompts
+
+Os seis prompts dos Checkpoints 01–06 foram organizados conforme a estrutura do template `prompt-registry`: categoria `devops/`, uma pasta por resultado e os arquivos `prompt.md` e `README.md` com frontmatter correspondente. Os placeholders de cada prompt estão documentados em `inputs`; cada versão inicial é `1.0.0`.
+
+- [Triagem de pods — documentação](devops/triagem-de-pods/README.md)
+- [Triagem de pods — prompt reutilizável](devops/triagem-de-pods/prompt.md)
+- [Índice da categoria DevOps](devops/README.md)
+- [Biblioteca completa dos seis prompts migrados](devops/README.md)
+
 | Checkpoint | Deliverable | Framework | Status |
 | --- | --- | --- | --- |
 | 01 | [Pod health triage prompt](prompts/checkpoint-01-pod-health-triage.md) and [three example executions](executions/checkpoint-01/) | R-I-S-E | Prompt and executions recorded |
