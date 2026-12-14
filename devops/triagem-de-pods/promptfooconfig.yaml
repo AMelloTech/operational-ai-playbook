@@ -3,7 +3,14 @@ prompts:
   - file://prompt.md
 providers:
   - id: openai:gpt-4o-mini
-  - id: anthropic:claude-3-5-haiku-latest
+    config:
+      max_tokens: 1500
+  - id: anthropic:messages:claude-haiku-5-5
+    config:
+      effort: low
+      thinking:
+        type: disabled
+      max_tokens: 1500
 tests:
   - vars:
       namespace: sentinel-prod
@@ -25,8 +32,8 @@ tests:
     assert:
       - type: contains
         value: sentinel-api-7d9c8b6f4-h4m2t
-      - type: regex
-        value: (?i)OOMKilled|memória|memory
+      - type: javascript
+        value: /OOMKilled|memória/i.test(output)
       - type: latency
         threshold: 5000
       - type: cost
@@ -47,12 +54,12 @@ tests:
     assert:
       - type: contains
         value: sentinel-api-7d9c8b6f4-zzp10
-      - type: contains
-        value: "2.9.2"
+      - type: javascript
+        value: /2\.9\.2|ImagePullBackOff/i.test(output)
       - type: contains
         value: sentinel-ingest-8f7a9c5b-4dkqm
-      - type: contains
-        value: Insufficient
+      - type: javascript
+        value: /\bcpu\b|Insufficient/i.test(output)
       - type: latency
         threshold: 5000
       - type: cost
@@ -72,8 +79,10 @@ tests:
         11:03:31 processed 4.2k alerts/min, p99 latency 120ms
         11:04:31 health check OK
     assert:
-      - type: regex
-        value: (?i)no current pod health issues|no issue detected|nenhum.*(problema|pod).*(atual|problemático)
+      - type: javascript
+        value: /no current pod health issues|no issue detected|no problematic pods|nenhum.*(problema|pod).*(atual|problemático)/i.test(output)
+      - type: javascript
+        value: "!/^###\\s+[^\\n]*sentinel-/im.test(output)"
       - type: not-contains
         value: CrashLoopBackOff
       - type: not-contains

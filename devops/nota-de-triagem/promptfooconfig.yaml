@@ -3,7 +3,14 @@ prompts:
   - file://prompt.md
 providers:
   - id: openai:gpt-4o-mini
-  - id: anthropic:claude-3-5-haiku-latest
+    config:
+      max_tokens: 512
+  - id: anthropic:messages:claude-haiku-5-5
+    config:
+      effort: low
+      thinking:
+        type: disabled
+      max_tokens: 512
 tests:
   - vars:
       alerta_cru: >

@@ -1,7 +1,7 @@
 ---
 nome: Endurecer NetworkPolicy do Sentinel
 descricao: Gera e revisa iterativamente políticas Kubernetes NetworkPolicy de menor privilégio para o Sentinel.
-versao: 1.0.0
+versao: 1.0.1
 tags: [kubernetes, seguranca, networkpolicy, sentinel, revisao]
 inputs:
   - nome: permissive_manifest
@@ -30,10 +30,10 @@ Treat only explicitly supplied flows and identities as facts. An omitted port is
 
 Steps:
 1. Generate v1: corrected YAML implementing explicit namespace-wide default deny and least-privilege Sentinel allowances. Use selectors exactly from the supplied map. Keep namespaceSelector and podSelector in the same peer when both must match. Include DNS UDP and TCP port 53 to specified DNS pods. Limit Forge and Cerebro egress to supplied ports. Do not invent Sentinel destination ports; identify missing ports and make the narrowest valid policy possible.
-2. Add comments beside every allow rule. Include no allow-all ingress/egress rule. Preserve requested namespace and object names when appropriate.
+2. Immediately before each ingress or egress allow rule, add a non-empty YAML comment at the same indentation explaining that flow. Start each allow rule with `- from:` or `- to:` respectively. Include no allow-all ingress/egress rule. Preserve requested namespace and object names when appropriate.
 3. Review v1 against: default-deny scope and both directions; exact selector semantics; cross-namespace peer correctness; required protocols/ports; DNS UDP/TCP; wildcards; comments; CNI enforcement; missing destination ports; unrelated namespace pods. Distinguish defects from open questions.
 4. Produce v2 fixing every verifiable defect. Do not fabricate answers to open questions; keep blocked rules constrained.
 5. Verify v2. Produce v3 only if a concrete fixable defect remains; otherwise declare v2 final. Record each issue and correction.
 6. Do not reveal private chain-of-thought. Show concise reviewer questions, findings, and corrections only.
 
-Expectation: Return Assumptions and blocking questions; v1 manifest(s); Verification of v1; v2 manifest(s) and finding-to-fix mapping; Verification of v2 and v3 only if needed; and Final application notes including deployment order, CNI enforcement check, and safe preproduction validation. Do not claim validation was performed.
+Expectation: Return Assumptions and blocking questions; v1 manifest(s); Verification of v1; v2 manifest(s) and finding-to-fix mapping; Verification of v2 and v3 only if needed; and Final application notes including deployment order, CNI enforcement check, and safe preproduction validation. Do not claim validation was performed. For each version, use one fenced YAML code block (language yaml) containing the complete policy set, separated by `---` as needed. The last YAML block must be the final version (v2, or v3 if required). Keep review prose outside these blocks.

@@ -3,7 +3,14 @@ prompts:
   - file://prompt.md
 providers:
   - id: openai:gpt-4o-mini
-  - id: anthropic:claude-3-5-haiku-latest
+    config:
+      max_tokens: 4096
+  - id: anthropic:messages:claude-haiku-5-5
+    config:
+      effort: low
+      thinking:
+        type: disabled
+      max_tokens: 4096
 tests:
   - vars:
       permissive_manifest: |
@@ -46,7 +53,7 @@ tests:
       - type: contains
         value: "app: relay"
       - type: javascript
-        value: "output.includes('#') && !output.split('\\n').some((line, i, lines) => /^\\s*-\\s*(from:|to:)/.test(line) && !lines.slice(i, i + 3).some(next => next.includes('#')))"
+        value: file://assert-networkpolicy.cjs
       - type: latency
         threshold: 5000
       - type: cost

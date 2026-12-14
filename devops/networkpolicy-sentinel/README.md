@@ -1,7 +1,7 @@
 ---
 nome: Endurecer NetworkPolicy do Sentinel
 descricao: Gera e revisa iterativamente políticas Kubernetes NetworkPolicy de menor privilégio para o Sentinel.
-versao: 1.0.0
+versao: 1.0.1
 tags: [kubernetes, seguranca, networkpolicy, sentinel, revisao]
 inputs:
   - nome: permissive_manifest
@@ -25,7 +25,7 @@ Produzir políticas Kubernetes de menor privilégio e revisar iterativamente os 
 Use para revisar um manifesto permissivo do Sentinel com requisitos, identidades de serviço e fluxos/portas confirmados disponíveis.
 
 ## Exemplo
-Forneça o manifesto em `permissive_manifest`, os requisitos e mapa de identidades nos inputs correspondentes e registre restrições de plataforma conhecidas. A saída apresenta v1, revisão, v2 e verificação final.
+Forneça o manifesto em `permissive_manifest`, os requisitos e mapa de identidades nos inputs correspondentes e registre restrições de plataforma conhecidas. A saída apresenta v1, revisão, v2 e verificação final, com cada versão em um bloco YAML completo e comentários imediatamente acima das regras de permissão.
 
 ## Limitações
 O modelo não aplica nem valida os manifestos no cluster. A aplicação depende do suporte do CNI. Portas e fluxos não fornecidos permanecem questões abertas; valide em preprodução e confirme ordem e impacto da política default-deny.
