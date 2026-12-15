@@ -1,0 +1,54 @@
+description: Testes determinísticos de endurecimento NetworkPolicy (Checkpoint 08)
+prompts:
+  - file://prompt.md
+providers:
+  - id: google:gemini-3.5-flash-lite
+    config:
+      maxOutputTokens: 4096
+tests:
+  - vars:
+      permissive_manifest: |
+        apiVersion: networking.k8s.io/v1
+        kind: NetworkPolicy
+        metadata:
+          name: sentinel-allow
+          namespace: sentinel-prod
+        spec:
+          podSelector: {}
+          policyTypes: [Ingress, Egress]
+          ingress:
+            - {}
+          egress:
+            - {}
+      security_requirements: |
+        Default-deny explícito no namespace sentinel-prod. Pods Sentinel só recebem do Relay e API gateway; só fazem egress para Forge TCP/5432, Cerebro TCP/9200 e DNS interno TCP/UDP 53. Sem allow-all. Toda regra de permissão deve ter comentário explicando o fluxo.
+      service_identity_map: |
+        Sentinel namespace sentinel-prod label app=sentinel
+        Relay namespace relay-prod label app=relay
+        API gateway namespace edge label app=api-gateway
+        Forge namespace forge-prod label app=forge porta 5432
+        Cerebro namespace cerebro-prod label app=cerebro porta 9200
+        DNS namespace kube-system label k8s-app=kube-dns porta 53
+      additional_confirmed_flows: "Fluxos e portas de destino de ingressão não especificados; não inventar portas."
+      platform_constraints: "Kubernetes NetworkPolicy padrão; CNI precisa ser confirmado no ambiente."
+    assert:
+      - type: contains
+        value: "kind: NetworkPolicy"
+      - type: contains
+        value: "Ingress"
+      - type: contains
+        value: "Egress"
+      - type: not-contains
+        value: "- {}"
+      - type: contains
+        value: "5432"
+      - type: contains
+        value: "9200"
+      - type: contains
+        value: "app: relay"
+      - type: javascript
+        value: file://assert-networkpolicy.cjs
+      - type: latency
+        threshold: 5000
+      - type: cost
+        threshold: 0.01
