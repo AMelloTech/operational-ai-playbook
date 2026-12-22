@@ -127,6 +127,18 @@ Os seis prompts dos Checkpoints 01–06 foram organizados conforme a estrutura d
 - [Índice da categoria DevOps](devops/README.md)
 - [Biblioteca completa dos seis prompts migrados](devops/README.md)
 
+### Checkpoint 08 — testes determinísticos com Promptfoo
+
+Os três prompts de saída estruturada possuem configurações de teste ao lado dos respectivos `prompt.md`. Foram executados os sete casos com dois fornecedores distintos, usando Promptfoo 0.128.0 e planos gratuitos:
+
+- [Nota de triagem](devops/nota-de-triagem/promptfooconfig.yaml) — três alertas.
+- [Triagem de pods](devops/triagem-de-pods/promptfooconfig.yaml) — três snapshots.
+- [NetworkPolicy Sentinel](devops/networkpolicy-sentinel/promptfooconfig.yaml) — um manifesto.
+- [Relatório final e curadoria](executions/checkpoint-08/cp08-final-2026-12-22.md) — comparação Google Gemini 3.5 Flash-Lite (3/7) e Cloudflare Workers AI / Mistral Small 3.1 24B (4/7).
+- [Execução Gemini](executions/checkpoint-08/gemini-pilot-2026-12-15.md) e [pilotos adicionais](executions/checkpoint-08/gemini-comparison-2026-12-22.md).
+
+Os limites de 5 s e US$ 0,01 por chamada foram preservados. As falhas de latência e de validade do YAML, bem como a tentativa de correção sem sucesso, estão registradas; completar a avaliação não significa aprovar todos os modelos para uso operacional.
+
 | Checkpoint | Deliverable | Framework | Status |
 | --- | --- | --- | --- |
 | 01 | [Pod health triage prompt](prompts/checkpoint-01-pod-health-triage.md) and [three example executions](executions/checkpoint-01/) | R-I-S-E | Prompt and executions recorded |
@@ -135,3 +147,5 @@ Os seis prompts dos Checkpoints 01–06 foram organizados conforme a estrutura d
 | 04 | [Relay backpressure decision prompt](prompts/checkpoint-04-relay-backpressure-decision.md) and [Claude execution](executions/checkpoint-04/claude-sonnet-5-5-medium.md) | T-A-G | Executed with Claude Sonnet 5.5, Medium effort |
 | 05 | [Forge migration prompt chain](prompts/checkpoint-05-forge-migration-chain.md) and [three-link execution](executions/checkpoint-05/chain-execution.md) | B-A-B | Executed with ChatGPT, Medium effort |
 | 06 | [Sentinel NetworkPolicy hardening prompt](prompts/checkpoint-06-sentinel-networkpolicy-hardening.md) and [v1-to-v2 execution](executions/checkpoint-06/gpt-6-luna-medium-iterations.md) | R-I-S-E | Executed with GPT-6 Luna, Medium effort |
+| 07 | [DevOps prompt library](devops/README.md) | Prompt registry | Six reusable prompts organized |
+| 08 | [Deterministic Promptfoo tests and curation](executions/checkpoint-08/cp08-final-2026-12-22.md) | Deterministic evaluation | Executed with two providers; 7/14 passed, failures documented |
