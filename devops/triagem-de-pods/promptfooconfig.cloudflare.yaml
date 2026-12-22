@@ -1,0 +1,91 @@
+description: Testes determinísticos da triagem Kubernetes (Checkpoint 08)
+prompts:
+  - file://prompt.md
+providers:
+  - id: cloudflare-ai:chat:@cf/mistralai/mistral-small-3.1-24b-instruct
+    config:
+      max_tokens: 1500
+      inputCost: 0.000000351
+      outputCost: 0.000000555
+tests:
+  - vars:
+      namespace: sentinel-prod
+      collection_time: "2026-05-13 10:16 UTC"
+      pods_snapshot: |
+        NAME READY STATUS RESTARTS AGE
+        sentinel-api-7d9c8b6f4-2xk9p 1/1 Running 0 6d
+        sentinel-api-7d9c8b6f4-h4m2t 0/1 CrashLoopBackOff 14 (90s ago) 42m
+        sentinel-worker-5b8f9c8d-jq7rs 1/1 Running 0 6d
+        sentinel-scheduler-6c4d7f-nn8vx 1/1 Running 0 6d
+      pod_descriptions_and_events: |
+        sentinel-api-7d9c8b6f4-h4m2t: Waiting CrashLoopBackOff; Last State Terminated OOMKilled Exit Code 137; memory limit 512Mi request 256Mi.
+        Warning BackOff 2m (x18 over 40m): Back-off restarting failed container api.
+      application_logs: |
+        10:14 startup complete version 2.9.1
+        10:14:48 loading 6h alert cache (heap 410Mi/512Mi)
+        10:15:10 high GC pressure heap 498Mi/512Mi
+        10:15:12 FATAL out of memory, shutting down process
+    assert:
+      - type: contains
+        value: sentinel-api-7d9c8b6f4-h4m2t
+      - type: javascript
+        value: /OOMKilled|memória/i.test(output)
+      - type: latency
+        threshold: 5000
+      - type: cost
+        threshold: 0.01
+  - vars:
+      namespace: sentinel-prod
+      collection_time: "2026-05-13 10:16 UTC"
+      pods_snapshot: |
+        NAME READY STATUS RESTARTS AGE
+        sentinel-api-7d9c8b6f4-2xk9p 1/1 Running 0 6d
+        sentinel-api-7d9c8b6f4-zzp10 0/1 ImagePullBackOff 0 8m
+        sentinel-ingest-8f7a9c5b-4dkqm 0/1 Pending 0 8m
+        sentinel-scheduler-6c4d7f-nn8vx 1/1 Running 0 6d
+      pod_descriptions_and_events: |
+        sentinel-api-7d9c8b6f4-zzp10 image registry.aegis.io/sentinel-api:2.9.2; Failed to pull image: manifest unknown; ErrImagePull; BackOff.
+        sentinel-ingest-8f7a9c5b-4dkqm request cpu: 2; FailedScheduling: 0/6 nodes are available: 6 Insufficient cpu.
+      application_logs: No application logs supplied.
+    assert:
+      - type: contains
+        value: sentinel-api-7d9c8b6f4-zzp10
+      - type: javascript
+        value: /2\.9\.2|ImagePullBackOff/i.test(output)
+      - type: contains
+        value: sentinel-ingest-8f7a9c5b-4dkqm
+      - type: javascript
+        value: /\bcpu\b|Insufficient/i.test(output)
+      - type: latency
+        threshold: 5000
+      - type: cost
+        threshold: 0.01
+  - vars:
+      namespace: sentinel-prod
+      collection_time: "2026-05-13 11:04 UTC"
+      pods_snapshot: |
+        NAME READY STATUS RESTARTS AGE
+        sentinel-api-7d9c8b6f4-2xk9p 1/1 Running 0 6d
+        sentinel-api-7d9c8b6f4-h4m2t 1/1 Running 0 6d
+        sentinel-worker-5b8f9c8d-jq7rs 1/1 Running 1 (3d ago) 6d
+        sentinel-scheduler-6c4d7f-nn8vx 1/1 Running 0 6d
+      pod_descriptions_and_events: None supplied.
+      application_logs: |
+        11:02:31 health check OK, 0 errors in last 5min
+        11:03:31 processed 4.2k alerts/min, p99 latency 120ms
+        11:04:31 health check OK
+    assert:
+      - type: javascript
+        value: /no current pod health issues|no issue detected|no problematic pods|nenhum.*(problema|pod).*(atual|problemático)/i.test(output)
+      - type: javascript
+        value: "!/^###\\s+[^\\n]*sentinel-/im.test(output)"
+      - type: not-contains
+        value: CrashLoopBackOff
+      - type: not-contains
+        value: ImagePullBackOff
+      - type: not-contains
+        value: "Pending"
+      - type: latency
+        threshold: 5000
+      - type: cost
+        threshold: 0.01

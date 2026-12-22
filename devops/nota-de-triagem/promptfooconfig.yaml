@@ -2,15 +2,14 @@ description: Testes determinísticos do prompt de nota de triagem (Checkpoint 08
 prompts:
   - file://prompt.md
 providers:
-  - id: openai:gpt-4o-mini
+  - id: google:gemini-3.5-flash-lite
+    config:
+      maxOutputTokens: 512
+  - id: cloudflare-ai:chat:@cf/mistralai/mistral-small-3.1-24b-instruct
     config:
       max_tokens: 512
-  - id: anthropic:messages:claude-haiku-5-5
-    config:
-      effort: low
-      thinking:
-        type: disabled
-      max_tokens: 512
+      inputCost: 0.000000351
+      outputCost: 0.000000555
 tests:
   - vars:
       alerta_cru: >
